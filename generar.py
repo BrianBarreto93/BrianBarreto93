@@ -91,7 +91,7 @@ def portada():
 
     guardar("portada.svg", 1200, 576, "Brian Barreto, analista de datos: del ruido a la señal",
             nombre + texto(60, 214, "Analista de datos", 48, CIAN)
-            + texto(60, 260, "Experiencia de cliente en telecomunicaciones", 32, CLARO)
+            + texto(60, 260, "Experiencia de cliente en Claro Colombia", 32, CLARO)
             + senal + barras + puertas,
             f"""
             .cinta{{animation:correr {seg * largo // periodo}s linear infinite}}
@@ -244,7 +244,7 @@ def trayectoria():
     etapas = [("2015–2020", "Ingeniería", "Electrónica", "U. Manuela Beltrán"),
               ("2020 · 2021–2022", "Práctica y", "Joven Talento", "Movistar / Telefónica"),
               ("2022–2024", "Analítica", "Comercial", "Movistar / Telefónica"),
-              ("Hoy", "Experiencia", "de cliente", "Telecomunicaciones")]
+              ("Hoy", "Experiencia", "de cliente", "Claro Colombia")]
     d, cuerpo = "M0 380", ""
     for i, (cuando, uno, dos, donde) in enumerate(etapas):
         x, y = i * 300, 360 - i * 52

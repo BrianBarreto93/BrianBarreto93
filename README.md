@@ -1,8 +1,8 @@
 <p align="center">
-  <img src="assets/portada.svg" width="100%" alt="Brian Barreto, analista de datos en experiencia de cliente para telecomunicaciones. Una señal con ruido pasa por extraer, limpiar, validar y visualizar, y sale convertida en un gráfico claro.">
+  <img src="assets/portada.svg" width="100%" alt="Brian Barreto, analista de datos de experiencia de cliente en Claro Colombia. Una señal con ruido pasa por extraer, limpiar, validar y visualizar, y sale convertida en un gráfico claro.">
 </p>
 
-Soy ingeniero electrónico y analista de datos. Aprendí a separar la señal del ruido en circuitos; hoy lo hago con miles de encuestas de clientes, desde la base en Oracle hasta el tablero con el que se decide.
+Soy ingeniero electrónico y analista de datos en Claro Colombia. Aprendí a separar la señal del ruido en circuitos; hoy lo hago con miles de encuestas de clientes, desde la base en Oracle hasta el tablero con el que se decide.
 
 <p>
   <a href="https://www.linkedin.com/in/brianbarretom"><img src="assets/linkedin.svg" width="280" alt="Hablemos en LinkedIn"></a>
@@ -31,7 +31,7 @@ Toca una tarjeta para abrir el repositorio.
 ## Trayectoria
 
 <p align="center">
-  <img src="assets/trayectoria.svg" width="100%" alt="2015 a 2020, Ingeniería Electrónica en la Universidad Manuela Beltrán. 2020 y 2021 a 2022, práctica y Joven Talento en Movistar / Telefónica. 2022 a 2024, Analítica Comercial en Movistar / Telefónica. Hoy, experiencia de cliente en telecomunicaciones.">
+  <img src="assets/trayectoria.svg" width="100%" alt="2015 a 2020, Ingeniería Electrónica en la Universidad Manuela Beltrán. 2020 y 2021 a 2022, práctica y Joven Talento en Movistar / Telefónica. 2022 a 2024, Analítica Comercial en Movistar / Telefónica. Hoy, experiencia de cliente en Claro Colombia.">
 </p>
 
 En Movistar / Telefónica:
@@ -55,4 +55,4 @@ Fuera de los tableros, en repositorios privados: **Entreno**, una app de gimnasi
 
 ## In English
 
-I'm a data analyst with an electronics engineering degree, working on customer experience in telecom. I build the whole path from raw survey data to the dashboard people use to decide: Python and SQL pipelines on Oracle, automated data quality checks, and interactive reports in Power BI and React. [Let's talk on LinkedIn](https://www.linkedin.com/in/brianbarretom).
+I'm a data analyst with an electronics engineering degree, working on customer experience at Claro Colombia. I build the whole path from raw survey data to the dashboard people use to decide: Python and SQL pipelines on Oracle, automated data quality checks, and interactive reports in Power BI and React. [Let's talk on LinkedIn](https://www.linkedin.com/in/brianbarretom).
