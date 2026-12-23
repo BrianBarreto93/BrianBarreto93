@@ -17,7 +17,7 @@ def fuente(nombre):
 FUENTES = fuente("titulo") + fuente("texto")
 
 
-def guardar(archivo, ancho, alto, titulo, cuerpo, animacion, fondo=NOCHE, margen=0):
+def guardar(archivo, ancho, alto, titulo, cuerpo, animacion, fondo=NOCHE, margen=0, tope=150_000):
     """El dibujo base es el estado final; `animacion` solo corre si el visitante acepta movimiento."""
     svg = (
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {ancho} {alto + margen}" width="{ancho}" height="{alto + margen}" role="img">'
@@ -31,7 +31,7 @@ def guardar(archivo, ancho, alto, titulo, cuerpo, animacion, fondo=NOCHE, margen
     )
     ET.fromstring(svg)
     assert "<script" not in svg and "href=\"http" not in svg and "url(http" not in svg, archivo
-    assert len(svg.encode()) < 150_000, f"{archivo} pesa demasiado"
+    assert len(svg.encode()) < tope, f"{archivo} pesa demasiado"
     (RAIZ / "assets" / archivo).write_text(svg, encoding="utf-8")
     print(f"{archivo}: {len(svg.encode()) // 1024} KB")
 
@@ -239,6 +239,52 @@ def etl():
             ".n{animation:n 8s ease-out infinite both}@keyframes n{0%{transform:translateY(-26px);opacity:0}10%,80%{transform:none;opacity:1}92%,100%{transform:none;opacity:0}}")
 
 
+# ---------------------------------------------------------------- apps (capturas reales de apps/img)
+def captura(nombre, x, y, ancho, alto, extra=""):
+    datos = base64.b64encode((RAIZ / "apps" / "img" / f"{nombre}.webp").read_bytes()).decode()
+    return (f'<image href="data:image/webp;base64,{datos}" x="{x}" y="{y}" width="{ancho}" height="{alto}" '
+            f'preserveAspectRatio="xMidYMin slice" {extra}/>')
+
+
+def pases(nombres, ancho, alto, seg=3.5):
+    """Capturas que se relevan con un fundido; sin movimiento queda la primera."""
+    total, n = seg * len(nombres), len(nombres)
+    cuerpo = "".join(captura(nombre, 0, 0, ancho, alto, f'class="pase" style="animation-delay:{(i - n) * seg}s" opacity="{int(i == 0)}"')
+                     for i, nombre in enumerate(nombres))
+    p, f = 100 / n, 70 / total  # f: 0,7 s de fundido
+    return cuerpo, (f".pase{{animation:pase {total}s linear infinite}}@keyframes pase{{0%{{opacity:0}}{f:.2f}%,{p:.2f}%{{opacity:1}}"
+                    f"{p + f:.2f}%,100%{{opacity:0}}}}")
+
+
+def app(archivo, ancho, alto, titulo, lineas, stack, dibujo, animacion):
+    cuerpo = f'<rect width="{ancho}" height="{alto}" fill="{PANEL}"/>{dibujo}<rect y="{alto}" width="{ancho}" height="300" fill="{NOCHE}"/>'
+    cuerpo += texto(40, alto + 58, titulo, 38, clase="t")
+    cuerpo += "".join(texto(40, alto + 102 + i * 36, linea, 29, CLARO) for i, linea in enumerate(lineas))
+    cuerpo += texto(40, alto + 114 + len(lineas) * 36, stack, 26, CIAN)
+    guardar(f"app-{archivo}.svg", ancho, alto + 144 + len(lineas) * 36, titulo, cuerpo, animacion, margen=16, tope=700_000)
+
+
+def retumba():
+    dibujo, animacion = pases([f"retumba-{n}" for n in ("portada", "paramo", "laguna", "nevado", "jefe")], 1200, 554)
+    app("retumba", 1200, 554, "Retumba", ["Un juego de plataformas que se controla con la voz: di «pum» y salta."],
+        "Android · three.js · Capacitor", dibujo, animacion)
+
+
+def entreno():
+    dibujo = "".join(f'<g class="movil" style="animation-delay:{i * -1.5}s"><clipPath id="m{i}"><rect x="{28 + i * 190}" y="22" width="174" height="386" rx="16"/></clipPath>'
+                     f'<g clip-path="url(#m{i})">{captura("entreno-" + n, 28 + i * 190, 22, 174, 387)}</g></g>'
+                     for i, n in enumerate(("hoy", "series", "coach", "comida")))
+    app("entreno", 800, 430, "Entreno", ["Un entrenador 3D que arma tu plan según", "tu meta y cuenta cada repetición."],
+        "Android · Kotlin · Jetpack Compose", dibujo,
+        ".movil{animation:movil 6s ease-in-out infinite}@keyframes movil{0%,100%{transform:translateY(8px)}50%{transform:translateY(-8px)}}")
+
+
+def cuentas():
+    dibujo, animacion = pases([f"cuentas-{n}" for n in ("panel", "graficos", "gastos")], 800, 430)
+    app("cuentas-claras", 800, 430, "Cuentas Claras", ["Muestra en qué se va tu dinero cada mes.", "Los datos nunca salen del navegador."],
+        "Web · Next.js · TypeScript", dibujo, animacion)
+
+
 # ---------------------------------------------------------------- trayectoria y contacto
 def trayectoria():
     etapas = [("2015–2020", "Ingeniería", "Electrónica", "U. Manuela Beltrán"),
@@ -267,5 +313,5 @@ def contacto():
 
 
 if __name__ == "__main__":
-    for dibujar in (portada, nps, soporte, factura, indicadores, suficiencia, etl, trayectoria, contacto):
+    for dibujar in (portada, nps, soporte, factura, indicadores, suficiencia, etl, retumba, entreno, cuentas, trayectoria, contacto):
         dibujar()

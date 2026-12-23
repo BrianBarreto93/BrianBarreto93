@@ -50,9 +50,15 @@ En Movistar / Telefónica:
 | Comprobar | pytest, contratos de calidad de datos |
 | Crear con IA | Claude Code, vibe coding |
 
-## También construyo con IA
+## Pasatiempos
 
-Uso Claude Code para pasar de una idea a una aplicación que funciona: yo defino qué debe hacer, pruebo el resultado y corrijo el rumbo. Así construyo, fuera de los tableros y en repositorios privados: **Entreno**, una app de gimnasio para Android; **Retumba**, un juego de plataformas que se controla con la voz; y **Cuentas Claras**, una app web para seguir gastos.
+En mi tiempo libre convierto ideas en aplicaciones con Claude Code: yo defino qué deben hacer, pruebo el resultado y corrijo el rumbo. Toca una para ver el proyecto.
+
+<p align="center">
+  <a href="https://github.com/BrianBarreto93/BrianBarreto93/blob/main/apps/retumba.md"><img src="assets/app-retumba.svg" width="805" alt="Retumba: un juego de plataformas para Android que se controla con la voz. Capturas del páramo, la laguna, el nevado y el primer jefe."></a>
+  <a href="https://github.com/BrianBarreto93/BrianBarreto93/blob/main/apps/entreno.md"><img src="assets/app-entreno.svg" width="400" alt="Entreno: una app de gimnasio para Android con un entrenador 3D que arma tu plan según tu meta y cuenta cada repetición."></a>
+  <a href="https://github.com/BrianBarreto93/BrianBarreto93/blob/main/apps/cuentas-claras.md"><img src="assets/app-cuentas-claras.svg" width="400" alt="Cuentas Claras: una app web que muestra en qué se va tu dinero cada mes, sin sacar los datos del navegador."></a>
+</p>
 
 ## In English
 
