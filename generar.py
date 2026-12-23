@@ -173,7 +173,7 @@ def factura():
     dibujo += f'<path class="lector" d="M{fin} 28V228" stroke="#fff" stroke-width="6" stroke-linecap="round"/>'
     tarjeta("factura-pago-cobro", "Factura, pago y cobro",
             ["Si un dato no pasa los controles, la", "corrida se detiene antes de publicar."],
-            "Python · Oracle · React", dibujo,
+            "Python · Oracle", dibujo,
             animacion + f".lector{{animation:lector 8s linear infinite}}@keyframes lector{{0%,3%{{transform:translateX(-{fin - 30}px)}}"
             "50%,94%{transform:none;opacity:1}100%{transform:none;opacity:0}}")
 
@@ -197,7 +197,7 @@ def indicadores():
                       f"{t + 16}%,94%{{stroke-dasharray:{valor - 1.5} 100;opacity:1}}100%{{stroke-dasharray:{valor - 1.5} 100;opacity:0}}}}")
     tarjeta("indicadores-cx", "Indicadores CX",
             ["Un Excel entra, un tablero web sale.", "Se actualiza con doble clic."],
-            "Python · Excel · React", dibujo, animacion)
+            "Python · Excel", dibujo, animacion)
 
 
 def suficiencia():

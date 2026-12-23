@@ -15,8 +15,8 @@ Toca una tarjeta para abrir el repositorio.
 <p align="center">
   <a href="https://github.com/BrianBarreto93/Tablero_nps_digital"><img src="assets/proyecto-nps-digital.svg" width="400" alt="NPS Digital: cuatro encuestas digitales en un solo tablero, contrastadas contra Power BI. Python, Oracle y JavaScript."></a>
   <a href="https://github.com/BrianBarreto93/Tablero_soporte_fallas_masivas"><img src="assets/proyecto-soporte-fallas.svg" width="400" alt="Soporte y fallas masivas: alarmas que suenan solo si el cambio supera el margen de error al 95 %. Python, Oracle y estadística."></a>
-  <a href="https://github.com/BrianBarreto93/Tablero_factura_pago_cobro"><img src="assets/proyecto-factura-pago-cobro.svg" width="400" alt="Factura, pago y cobro: si un dato no pasa los controles, la corrida se detiene antes de publicar. Python, Oracle y React."></a>
-  <a href="https://github.com/BrianBarreto93/Tablero_Indicadores_CX"><img src="assets/proyecto-indicadores-cx.svg" width="400" alt="Indicadores CX: un Excel entra y un tablero web sale, con doble clic. Python, Excel y React."></a>
+  <a href="https://github.com/BrianBarreto93/Tablero_factura_pago_cobro"><img src="assets/proyecto-factura-pago-cobro.svg" width="400" alt="Factura, pago y cobro: si un dato no pasa los controles, la corrida se detiene antes de publicar. Python y Oracle."></a>
+  <a href="https://github.com/BrianBarreto93/Tablero_Indicadores_CX"><img src="assets/proyecto-indicadores-cx.svg" width="400" alt="Indicadores CX: un Excel entra y un tablero web sale, con doble clic. Python y Excel."></a>
   <a href="https://github.com/BrianBarreto93/Calculadora-de-Suficiencias"><img src="assets/proyecto-suficiencia.svg" width="400" alt="Calculadora de suficiencia: simula si las iniciativas alcanzan la meta y qué pasa si una se retrasa. JavaScript y Excel."></a>
   <a href="https://github.com/BrianBarreto93/Facturacion_pagos_cobros"><img src="assets/proyecto-etl-facturacion.svg" width="400" alt="ETL de facturación: carga a Oracle en lotes de 5.000 filas sin duplicar si se repite. Python, pandas y Oracle."></a>
 </p>
@@ -46,13 +46,14 @@ En Movistar / Telefónica:
 |---|---|
 | Extraer y transformar | Python, pandas, SQL, Pentaho |
 | Guardar y consultar | Oracle, SQL Server, PostgreSQL |
-| Visualizar | Power BI, DAX, React, JavaScript, Excel |
+| Visualizar | Power BI, DAX, JavaScript, Excel |
 | Comprobar | pytest, contratos de calidad de datos |
+| Crear con IA | Claude Code, vibe coding |
 
-## También construyo
+## También construyo con IA
 
-Fuera de los tableros, en repositorios privados: **Entreno**, una app de gimnasio para Android; **Retumba**, un juego de plataformas que se controla con la voz; y **Cuentas Claras**, una app web para seguir gastos.
+Uso Claude Code para pasar de una idea a una aplicación que funciona: yo defino qué debe hacer, pruebo el resultado y corrijo el rumbo. Así construyo, fuera de los tableros y en repositorios privados: **Entreno**, una app de gimnasio para Android; **Retumba**, un juego de plataformas que se controla con la voz; y **Cuentas Claras**, una app web para seguir gastos.
 
 ## In English
 
-I'm a data analyst with an electronics engineering degree, working on customer experience at Claro Colombia. I build the whole path from raw survey data to the dashboard people use to decide: Python and SQL pipelines on Oracle, automated data quality checks, and interactive reports in Power BI and React. [Let's talk on LinkedIn](https://www.linkedin.com/in/brianbarretom).
+I'm a data analyst with an electronics engineering degree, working on customer experience at Claro Colombia. I build the whole path from raw survey data to the dashboard people use to decide: Python and SQL pipelines on Oracle, automated data quality checks, and interactive reports in Power BI. I also build apps with AI-assisted development (vibe coding) using Claude Code. [Let's talk on LinkedIn](https://www.linkedin.com/in/brianbarretom).
