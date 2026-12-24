@@ -16,11 +16,11 @@ Una app web para saber en qué se va el dinero cada mes. Anotas cuánto, cuándo
 
 <img src="img/cuentas-movil-panel.webp" width="240" alt="Panel en el celular"> <img src="img/cuentas-movil-graficos.webp" width="240" alt="Telaraña de categorías en el celular"> <img src="img/cuentas-movil-gastos.webp" width="240" alt="Lista de gastos en el celular">
 
-## Lo interesante por dentro
+## Cómo funciona
 
-- **De la app a Power BI:** convertí la telaraña de categorías en un visual personalizado que se importa en Power BI.
-- **Sin servidor ni cuenta:** los datos se quedan en el navegador.
-- **Accesible:** se maneja con teclado y respeta la opción de reducir movimiento.
+No hay servidor ni cuenta: los datos se quedan en el navegador. Se puede manejar con el teclado y respeta la opción de reducir movimiento.
+
+La telaraña de categorías la convertí después en un visual personalizado que se importa en Power BI.
 
 **Hecho con:** Next.js, TypeScript y Tailwind CSS, con Claude Code.
 

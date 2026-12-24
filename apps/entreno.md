@@ -12,12 +12,11 @@ Un atleta animado enseña los 118 ejercicios del catálogo, en gimnasio, casa o 
 
 ![Doce ejercicios en 3D](img/entreno-3d.webp)
 
-## Lo interesante por dentro
+## Cómo funciona
 
-- **Reglas, no adivinanzas:** el plan sale de un motor basado en guías del ACSM, la NSCA y la OMS, y funciona sin conexión.
-- **Coach con voz:** marca el ritmo, cuenta las repeticiones y pausa la música cuando habla.
-- **Comida latina:** 556 alimentos y platos disponibles sin internet.
-- **Privada:** los datos se guardan solo en el teléfono.
+El plan sale de reglas basadas en guías del ACSM, la NSCA y la OMS. Mientras entrenas, una voz marca el ritmo, cuenta las repeticiones y pausa la música cuando habla.
+
+Para la comida hay 556 alimentos y platos latinos. Todo funciona sin conexión y los datos se guardan solo en el teléfono.
 
 **Hecho con:** Kotlin, Jetpack Compose, Room y three.js, con Claude Code.
 

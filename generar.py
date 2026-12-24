@@ -239,7 +239,7 @@ def etl():
             ".n{animation:n 8s ease-out infinite both}@keyframes n{0%{transform:translateY(-26px);opacity:0}10%,80%{transform:none;opacity:1}92%,100%{transform:none;opacity:0}}")
 
 
-# ---------------------------------------------------------------- apps (capturas reales de apps/img)
+# ---------------------------------------------------------------- apps (Entreno y Cuentas Claras usan capturas de apps/img)
 def captura(nombre, x, y, ancho, alto, extra=""):
     datos = base64.b64encode((RAIZ / "apps" / "img" / f"{nombre}.webp").read_bytes()).decode()
     return (f'<image href="data:image/webp;base64,{datos}" x="{x}" y="{y}" width="{ancho}" height="{alto}" '
@@ -264,10 +264,40 @@ def app(archivo, ancho, alto, titulo, lineas, stack, dibujo, animacion):
     guardar(f"app-{archivo}.svg", ancho, alto + 144 + len(lineas) * 36, titulo, cuerpo, animacion, margen=16, tope=700_000)
 
 
-def retumba():
-    dibujo, animacion = pases([f"retumba-{n}" for n in ("portada", "paramo", "laguna", "nevado", "jefe")], 1200, 554)
-    app("retumba", 1200, 554, "Retumba", ["Un juego de plataformas que se controla con la voz: di «pum» y salta."],
-        "Android · three.js · Capacitor", dibujo, animacion)
+def onda_corta():
+    """La aguja barre el dial; en la emisora la estática se vuelve voz."""
+    limpia = [(x, 92 - 34 * math.sin(2 * math.pi * x / 130) * math.sin(math.pi * x / 800)) for x in range(0, 801, 4)]
+    sucia = [(x, y + 20 * math.sin(x * 1.9) + 17 * math.sin(x * .83 + 1) + 11 * math.sin(x * 3.1 + 2)) for x, y in limpia]
+    marcas = "".join(f'<path d="M{x} 218V{186 if i % 5 == 0 else 200}" stroke="{AZUL}" stroke-width="4" stroke-linecap="round"/>'
+                     for i, x in enumerate(range(40, 761, 24)))
+    dibujo = (f'<path class="sucia" d="{camino(sucia)}" fill="none" stroke="{AZUL}" stroke-width="4" stroke-linejoin="round" opacity="0"/>'
+              f'<path class="limpia" d="{camino(limpia)}" fill="none" stroke="{CIAN}" stroke-width="7" stroke-linecap="round"/>{marcas}'
+              f'<path class="dial" d="M520 166V230" stroke="{AMBAR}" stroke-width="8" stroke-linecap="round"/>')
+    app("onda-corta", 800, 250, "Onda Corta", ["Aprende inglés con una radio que te", "contesta y una historia que cambia."],
+        "Android · JavaScript · Capacitor", dibujo,
+        ".dial{animation:dial 9s ease-in-out infinite}.sucia{animation:sucia 9s linear infinite}.limpia{animation:limpia 9s linear infinite}"
+        "@keyframes dial{0%,100%{transform:translateX(-440px)}22%{transform:translateX(190px)}42%,86%{transform:none}}"
+        "@keyframes sucia{0%,36%,100%{opacity:1}44%,86%{opacity:0}}@keyframes limpia{0%,36%,100%{opacity:0}44%,86%{opacity:1}}")
+
+
+def camera_on():
+    """Diafragma abierto: luces del fondo grandes y borrosas. Cerrado: puntos."""
+    v = [(75 * math.cos(2 * math.pi * i / 7), 75 * math.sin(2 * math.pi * i / 7)) for i in range(7)]
+    hojas = "".join(f'<path d="M{x:.1f} {y:.1f}L{x + 9 * (x - a):.0f} {y + 9 * (y - b):.0f}" stroke="{AZUL}" stroke-width="4" vector-effect="non-scaling-stroke"/>'
+                    for (a, b), (x, y) in zip(v, v[1:] + v[:1]))
+    luces = "".join(f'<circle class="luz caja" cx="{x}" cy="{y}" r="{r}" fill="{color}" opacity=".6"/>' for x, y, r, color in [
+        (385, 80, 30, AMBAR), (440, 150, 24, CIAN), (470, 62, 22, CLARO), (640, 70, 32, CIAN), (700, 140, 28, AMBAR), (735, 60, 20, CLARO), (395, 195, 20, AZUL)])
+    dibujo = (f'<clipPath id="lente"><circle cx="175" cy="125" r="96"/></clipPath><circle cx="175" cy="125" r="96" fill="{NOCHE}"/>'
+              f'<g clip-path="url(#lente)"><g transform="translate(175 125)"><g class="iris"><path d="{camino(v)}Z" fill="{AMBAR}"/>{hojas}</g></g></g>'
+              f'<circle cx="175" cy="125" r="99" fill="none" stroke="{CIAN}" stroke-width="7"/>'
+              f'<clipPath id="visor"><rect x="340" y="26" width="420" height="198" rx="10"/></clipPath>'
+              f'<g clip-path="url(#visor)"><rect x="340" y="26" width="420" height="198" fill="{NOCHE}"/>{luces}'
+              '<circle cx="560" cy="112" r="34" fill="#fff"/><path d="M490 224C490 176 520 158 560 158S630 176 630 224Z" fill="#fff"/></g>')
+    app("camera-on", 800, 250, "Camera On", ["Aprende fotografía disparando con los", "controles de nueve cámaras."],
+        "Android · three.js · Capacitor", dibujo,
+        ".luz{transform-origin:center;animation:luz 8s ease-in-out infinite}.iris{animation:iris 8s ease-in-out infinite}"
+        "@keyframes luz{0%,20%,100%{transform:none}50%,72%{transform:scale(.18)}}"
+        "@keyframes iris{0%,20%,100%{transform:none}50%,72%{transform:rotate(38deg) scale(.24)}}")
 
 
 def entreno():
@@ -313,5 +343,5 @@ def contacto():
 
 
 if __name__ == "__main__":
-    for dibujar in (portada, nps, soporte, factura, indicadores, suficiencia, etl, retumba, entreno, cuentas, trayectoria, contacto):
+    for dibujar in (portada, nps, soporte, factura, indicadores, suficiencia, etl, onda_corta, camera_on, entreno, cuentas, trayectoria, contacto):
         dibujar()
